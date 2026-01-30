@@ -7,7 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"cmd/auth/internal/handler"
+	"github.com/stretchr/testify/require"
+
+	"github.com/Tamka17/auth/internal/handler"
 )
 
 type mockUserService struct{}
@@ -37,14 +39,11 @@ func TestLoginHandler_Success(t *testing.T) {
 	rr := httptest.NewRecorder()
 	loginHandler.Handle(rr, req)
 
-	if status := rr.Code; status != http.StatusOK {
-		t.Errorf("expected status 200, got %v", status)
-	}
+	require.Equal(t, http.StatusOK, rr.Code, "expected status 200")
 
 	authHeader := rr.Header().Get("Authorization")
-	if !strings.HasPrefix(authHeader, "Bearer ") {
-		t.Errorf("expected Bearer token, got %v", authHeader)
-	}
+	require.True(t, strings.HasPrefix(authHeader, "Bearer "),
+		"expected Bearer token, got %v", authHeader)
 }
 
 func TestLoginHandler_InvalidAuth(t *testing.T) {
@@ -57,9 +56,7 @@ func TestLoginHandler_InvalidAuth(t *testing.T) {
 	rr := httptest.NewRecorder()
 	loginHandler.Handle(rr, req)
 
-	if status := rr.Code; status != http.StatusBadRequest {
-		t.Errorf("expected status 400, got %v", status)
-	}
+	require.Equal(t, http.StatusBadRequest, rr.Code, "expected status 400")
 }
 
 func basicAuth(username, password string) string {

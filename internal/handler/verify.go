@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"cmd/auth/internal/service"
+	"github.com/Tamka17/auth/internal/service"
 )
 
 type VerifyHandler struct {

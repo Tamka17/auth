@@ -6,7 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"cmd/auth/internal/handler"
+	"github.com/stretchr/testify/require"
+
+	"github.com/Tamka17/auth/internal/handler"
 )
 
 type mockVerifyService struct {
@@ -38,9 +40,7 @@ func TestVerifyHandler_Success(t *testing.T) {
 	rr := httptest.NewRecorder()
 	verifyHandler.Handle(rr, req)
 
-	if status := rr.Code; status != http.StatusOK {
-		t.Errorf("expected status 200, got %v", status)
-	}
+	require.Equal(t, http.StatusOK, rr.Code, "expected status 200")
 }
 
 func TestVerifyHandler_InvalidToken(t *testing.T) {
@@ -53,9 +53,7 @@ func TestVerifyHandler_InvalidToken(t *testing.T) {
 	rr := httptest.NewRecorder()
 	verifyHandler.Handle(rr, req)
 
-	if status := rr.Code; status != http.StatusUnauthorized {
-		t.Errorf("expected status 401, got %v", status)
-	}
+	require.Equal(t, http.StatusUnauthorized, rr.Code, "expected status 401")
 }
 
 func TestVerifyHandler_NoAuthHeader(t *testing.T) {
@@ -67,7 +65,6 @@ func TestVerifyHandler_NoAuthHeader(t *testing.T) {
 	rr := httptest.NewRecorder()
 	verifyHandler.Handle(rr, req)
 
-	if status := rr.Code; status != http.StatusUnauthorized {
-		t.Errorf("expected status 401, got %v", status)
-	}
+	require.Equal(t, http.StatusUnauthorized, rr.Code,
+		"should return 401 for invalid credentials")
 }

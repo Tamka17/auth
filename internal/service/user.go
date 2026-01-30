@@ -1,9 +1,9 @@
 package service
 
 import (
-	configs "cmd/auth/config"
-	"cmd/auth/internal/store"
-	"cmd/auth/pkg/jwt"
+	configs "github.com/Tamka17/auth/config"
+	"github.com/Tamka17/auth/internal/store"
+	"github.com/Tamka17/auth/pkg/jwt"
 )
 
 type UserService interface {
